@@ -18,6 +18,30 @@
   align-items: center !important;
 }
 
+// Header buttons and search match the compose button height, centered
+.sheet-toolbar .btn,
+.sheet-toolbar .btn-toolbar,
+.sheet-toolbar .btn-group .btn,
+.sheet-toolbar .btn.item-compose {
+  height: (@hm-toolbar-height - 18px) !important;
+  min-height: (@hm-toolbar-height - 18px) !important;
+  line-height: (@hm-toolbar-height - 18px) !important;
+  align-self: center !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.sheet-toolbar .btn-group {
+  height: (@hm-toolbar-height - 18px) !important;
+  align-self: center !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
 // Header bar: light icons and text on charcoal.
 // Mailspring's base toolbar rules are more specific than a theme's,
 // so these use !important.
@@ -47,6 +71,24 @@
 }
 
 // Search field in the header
+.sheet-toolbar .search-bar,
+.sheet-toolbar [class*="search"] {
+  height: (@hm-toolbar-height - 18px) !important;
+  min-height: (@hm-toolbar-height - 18px) !important;
+  align-self: center !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  border-radius: 6px !important;
+}
+.sheet-toolbar [class*="search"] input {
+  height: 100% !important;
+  line-height: normal !important;
+  font-size: 15px !important;
+  background: transparent !important;
+  border: none !important;
+}
 .sheet-toolbar input,
 .sheet-toolbar [class*="search"] {
   background-color: rgba(255, 255, 255, 0.08) !important;
@@ -54,7 +96,7 @@
   color: #F2F1EF !important;
   box-shadow: none !important;
 }
-.sheet-toolbar input::placeholder { color: #A3A5A8 !important; }
+.sheet-toolbar input::placeholder { color: #A3A5A8 !important; font-size: 15px !important; }
 .sheet-toolbar [class*="search"] img.content-mask { background-color: #A3A5A8 !important; }
 
 // Compose button in Burnt Orange
@@ -63,6 +105,22 @@
   background: @hm-orange !important;
   img.content-mask { background-color: @hm-orange-ink !important; }
   &:hover { background: lighten(@hm-orange, 6%) !important; }
+  min-width: 72px !important;
+  width: 72px !important;
+  max-width: none !important;
+  flex: 0 0 auto !important;
+  height: (@hm-toolbar-height - 18px) !important;
+  min-height: (@hm-toolbar-height - 18px) !important;
+  line-height: (@hm-toolbar-height - 18px) !important;
+  align-self: center !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  position: relative !important;
+  top: auto !important;
+  transform: none !important;
+  padding-left: 18px !important;
+  padding-right: 18px !important;
+  border-radius: 6px !important;
 }
 
 // Account sidebar: white text on maroon
@@ -75,9 +133,21 @@
   .item img.content-mask { background-color: #E8C9D3; }
   .item:hover { background: rgba(255, 255, 255, 0.1); }
   .item.selected {
-    background: rgba(0, 0, 0, 0.32) !important;
-    .name { color: #FFE6D2 !important; font-weight: 600; }
-    img.content-mask { background-color: #FFE6D2 !important; }
+    background: @hm-orange !important;
+    .item-count-box { background: @hm-maroon !important; }
+    .name {
+      color: #FFFFFF !important;
+      font-weight: 700 !important;
+      text-shadow:
+        -1px -1px 0 @hm-maroon, 1px -1px 0 @hm-maroon,
+        -1px 1px 0 @hm-maroon, 1px 1px 0 @hm-maroon,
+        0 1px 0 @hm-maroon, 0 -1px 0 @hm-maroon,
+        1px 0 0 @hm-maroon, -1px 0 0 @hm-maroon !important;
+    }
+    img.content-mask {
+      background-color: #FFFFFF !important;
+      filter: drop-shadow(0 0 1px @hm-maroon) drop-shadow(0 0 0.5px @hm-maroon);
+    }
   }
   .item-count-box,
   .item-count-box.alt-count,

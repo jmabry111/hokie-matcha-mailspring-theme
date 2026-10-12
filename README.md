@@ -21,4 +21,3 @@ MIT. See LICENSE.md.
 - Colors: `styles/ui-variables.less`
 - Component overrides: `styles/index.less`
 - Reload after edits: switch to another theme and back (Edit → Change Theme…).
-
