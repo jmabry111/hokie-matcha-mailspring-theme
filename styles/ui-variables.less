@@ -58,6 +58,15 @@
 @list-focused-color:   @hm-ink;
 @list-focused-bg:      #FADBC3;
 @list-focused-border:  mix(@hm-orange, #FAFAF8, 50%);
+// Mailspring 2: unread rows (defaults to @background-primary)
+@list-unread-bg:       @list-bg;
+
+// Mailspring 2: right-hand panels (contact panel, calendar details).
+// Defaults to @background-primary; keep them light rather than maroon.
+@side-panel-bg:        @background-secondary;
+
+// Mailspring 2: dim behind modal dialogs. Charcoal tint to match the header.
+@modal-backdrop-color: fade(@hm-charcoal, 45%);
 
 // Menus
 @menu-item-color-hover:    fade(@hm-orange, 12%);
