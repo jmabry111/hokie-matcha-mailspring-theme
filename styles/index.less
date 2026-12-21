@@ -70,9 +70,10 @@
   background-color: #F2F1EF !important;
 }
 
-// Search field in the header
+// Search field in the header. :not(.search-accessory) keeps the loupe and
+// clear icons from being styled as boxes of their own.
 .sheet-toolbar .search-bar,
-.sheet-toolbar [class*="search"] {
+.sheet-toolbar [class*="search"]:not(.search-accessory) {
   height: (@hm-toolbar-height - 18px) !important;
   min-height: (@hm-toolbar-height - 18px) !important;
   align-self: center !important;
@@ -90,7 +91,7 @@
   border: none !important;
 }
 .sheet-toolbar input,
-.sheet-toolbar [class*="search"] {
+.sheet-toolbar [class*="search"]:not(.search-accessory) {
   background-color: rgba(255, 255, 255, 0.08) !important;
   border-color: rgba(255, 255, 255, 0.14) !important;
   color: #F2F1EF !important;
@@ -98,6 +99,22 @@
 }
 .sheet-toolbar input::placeholder { color: #A3A5A8 !important; font-size: 15px !important; }
 .sheet-toolbar [class*="search"] img.content-mask { background-color: #A3A5A8 !important; }
+.sheet-toolbar .search-accessory {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+// Mailspring 2 mail search is a contenteditable, not an <input>: the visible
+// text is drawn by .layer-tokens over a transparent .layer-text.
+.sheet-toolbar .thread-search-bar {
+  .tokenizing-contenteditable .layer-tokens { color: #F2F1EF !important; }
+  .tokenizing-contenteditable .layer-token { color: @hm-orange-light !important; }
+  .tokenizing-contenteditable .layer-text { caret-color: #F2F1EF !important; }
+  &.placeholder .tokenizing-contenteditable .layer-tokens { color: #A3A5A8 !important; }
+  // Drop the suggestion list below the taller field instead of over it
+  .suggestions { top: (@hm-toolbar-height - 18px) !important; }
+}
 
 // Compose button in Burnt Orange
 .sheet-toolbar .btn.item-compose,
@@ -121,6 +138,43 @@
   padding-left: 18px !important;
   padding-right: 18px !important;
   border-radius: 6px !important;
+}
+
+// Mailspring 2 nav rail: continues the charcoal header down the left edge.
+// `body .sheet-container` matches the core Linux rule's specificity
+// (body.platform-linux .nav-rail-frame) so the theme's later rule wins.
+body .sheet-container .nav-rail-frame {
+  background: @hm-charcoal;
+}
+.nav-rail-content {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.nav-rail {
+  .nav-rail-section::before {
+    border-top-color: rgba(255, 255, 255, 0.14);
+  }
+  .nav-rail-item {
+    img.content-mask,
+    .view-icon { background-color: #A3A5A8; }
+    .nav-rail-item-glyph { color: #F2F1EF; }
+    &:hover {
+      background: rgba(255, 255, 255, 0.12);
+      img.content-mask,
+      .view-icon { background-color: #F2F1EF; }
+    }
+    &.active {
+      background: @hm-orange;
+      box-shadow: none;
+      img.content-mask,
+      .view-icon { background-color: @hm-orange-ink; }
+      .nav-rail-item-glyph { color: @hm-orange-ink; }
+    }
+    .nav-rail-item-badge {
+      background: @hm-maroon;
+      color: #FFFFFF;
+      box-shadow: 0 0 0 1.5px @hm-charcoal;
+    }
+  }
 }
 
 // Account sidebar: white text on maroon
