@@ -112,6 +112,11 @@
   .tokenizing-contenteditable .layer-token { color: @hm-orange-light !important; }
   .tokenizing-contenteditable .layer-text { caret-color: #F2F1EF !important; }
   &.placeholder .tokenizing-contenteditable .layer-tokens { color: #A3A5A8 !important; }
+  // Core sets a 23px line; match the taller field so text sits centered
+  .tokenizing-contenteditable .layer { line-height: (@hm-toolbar-height - 18px) !important; }
+  // Suggestions: body ink instead of the faintest gray. :not(.selected)
+  // keeps the white-on-maroon selected row.
+  .suggestions .suggestion:not(.selected) { color: @hm-ink !important; }
   // Drop the suggestion list below the taller field instead of over it
   .suggestions { top: (@hm-toolbar-height - 18px) !important; }
 }
